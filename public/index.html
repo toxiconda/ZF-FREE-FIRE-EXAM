@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <title>ZF FREE FIRE EXAM</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <a class="logo" href="#">ZF<span>EXAM</span></a>
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  <nav id="navigation">
+    <a href="#home">Accueil</a>
+    <a href="#rewards">Récompenses</a>
+    <a href="#ranking">Classement</a>
+    <button class="btn small" onclick="showPage('register')">S'inscrire</button>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <span class="tag">ZF ESPORTS • OFFICIAL CHALLENGE</span>
+      <h1>PROUVE TON<br><span>TALENT.</span><br>DEVIENS CHAMPION.</h1>
+      <p>
+        Teste tes connaissances sur Free Fire.
+        Affronte le challenge et vise le Top 10.
+      </p>
+      <div class="hero-actions">
+        <button class="btn" onclick="showPage('register')">
+          INSCRIPTION →
+        </button>
+        <button class="btn outline" onclick="showPage('ranking')">
+          CLASSEMENT
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div><strong>300</strong><small>POINTS MAXIMUM</small></div>
+    <div><strong>30</strong><small>QUESTIONS</small></div>
+    <div><strong>30 MIN</strong><small>DURÉE</small></div>
+  </section>
+
+  <section class="section" id="rewards">
+    <div class="section-heading">
+      <span>THE REWARDS</span>
+      <h2>LES RÉCOMPENSES</h2>
+      <p>Récompenses annoncées par l'organisateur.</p>
+    </div>
+
+    <div class="cards">
+      <article class="card featured">
+        <div class="card-icon">💎</div>
+        <h3>1 000 💎</h3>
+        <p>Récompense principale</p>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">✨</div>
+        <h3>106 💎</h3>
+        <p>Bonus supplémentaire</p>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">🏆</div>
+        <h3>TOP 10</h3>
+        <p>Meilleurs participants</p>
+      </article>
+    </div>
+    <p class="reward-total">Total annoncé par gagnant : 1 106 💎</p>
+  </section>
+
+  <section class="section rules">
+    <div class="section-heading">
+      <span>HOW IT WORKS</span>
+      <h2>COMMENT PARTICIPER ?</h2>
+    </div>
+    <div class="rule-grid">
+      <article class="rule">
+        <b>01</b>
+        <h3>Inscription</h3>
+        <p>Enregistre ton nom, pseudo et UID Free Fire.</p>
+      </article>
+      <article class="rule">
+        <b>02</b>
+        <h3>Confirmation</h3>
+        <p>Reçois ton identifiant de participant.</p>
+      </article>
+      <article class="rule">
+        <b>03</b>
+        <h3>Examen</h3>
+        <p>Réponds aux questions lorsque l'administrateur ouvre l'examen.</p>
+      </article>
+      <article class="rule">
+        <b>04</b>
+        <h3>Classement</h3>
+        <p>Consulte les résultats et le Top 10.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section app-page" id="register">
+    <div class="section-heading">
+      <span>PLAYER ACCOUNT</span>
+      <h2>INSCRIPTION JOUEUR</h2>
+      <p>La participation à ce challenge est gratuite.</p>
+    </div>
+
+    <form id="registerForm" class="form-card">
+      <label>Nom complet</label>
+      <input id="playerName" maxlength="60" required placeholder="Ton nom">
+
+      <label>Pseudo Free Fire</label>
+      <input id="playerNick" maxlength="40" required placeholder="Ton pseudo">
+
+      <label>UID Free Fire</label>
+      <input id="playerUID" inputmode="numeric" required
+        maxlength="20" placeholder="Ton UID">
+
+      <button class="btn full" id="registerButton">
+        CRÉER MON INSCRIPTION
+      </button>
+      <p id="registerMessage" class="message"></p>
+    </form>
+  </section>
+
+  <section class="section app-page" id="ranking">
+    <div class="section-heading">
+      <span>LEADERBOARD</span>
+      <h2>TOP 10 PLAYERS</h2>
+      <p>Classement des participants ayant un résultat enregistré.</p>
+    </div>
+
+    <div class="ranking-card">
+      <div class="ranking-head">
+        <span>RANG</span>
+        <span>JOUEUR</span>
+        <span>SCORE</span>
+      </div>
+      <div id="rankingList">
+        <p class="loading">Chargement du classement...</p>
+      </div>
+      <button class="btn outline full" onclick="loadRanking()">
+        ACTUALISER
+      </button>
+    </div>
+  </section>
+
+  <section class="section status-section">
+    <div class="section-heading">
+      <span>EXAM STATUS</span>
+      <h2>ÉTAT DE L'EXAMEN</h2>
+    </div>
+    <div class="status-card">
+      <div id="examStatus" class="status-label">Vérification...</div>
+      <p id="examDescription">Connexion au serveur...</p>
+      <button class="btn" id="examButton" onclick="showPage('register')">
+        PARTICIPER
+      </button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <strong>ZF FREE FIRE EXAM</strong>
+  <p>Official independent gaming challenge.</p>
+  <p>Non affilié à Garena.</p>
+  <p>© 2026 ZF EXAM</p>
+</footer>
+
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
