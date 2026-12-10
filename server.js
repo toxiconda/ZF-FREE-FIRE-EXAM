@@ -9,17 +9,14 @@ import { randomUUID } from "crypto";
 
 dotenv.config();
 
-const { Pool } = pg;
-const app = express();
-const PORT = process.env.PORT || 3000;
+if (!process.env.DATABASE_URL) {
+  console.error("ERREUR: DATABASE_URL manquant dans Render Environment");
+  process.exit(1);
+}
 
-const pool = new Pool({
-  connectionString: process.env.DATABASE_URL,
-  ssl: process.env.DATABASE_URL?.includes("localhost")
-    ? false
-    : { rejectUnauthorized: false }
-});
-
+console.log("DATABASE_URL détectée :", 
+  process.env.DATABASE_URL.startsWith("postgres")
+);
 app.use(helmet());
 app.use(cors({
   origin: process.env.FRONTEND_URL || "*"
