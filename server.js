@@ -372,18 +372,26 @@ app.use((req, res) => {
     message: "Route introuvable."
   });
 });
+;
+
 
 // START SERVER
 async function startServer() {
   try {
+    console.log("Checking database connection...");
+
     await initializeDatabase();
 
-    app.listen(PORT, () => {
+    console.log("Database connected successfully!");
+
+    app.listen(PORT, "0.0.0.0", () => {
       console.log("ZF FREE FIRE EXAM");
       console.log("Server online on port " + PORT);
     });
+
   } catch (error) {
-    console.error("Database startup failed:", error);
+    console.error("DATABASE STARTUP FAILED:");
+    console.error(error.stack || error.message || error);
     process.exit(1);
   }
 }
