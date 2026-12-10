@@ -1,4 +1,3 @@
-
 import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
@@ -9,25 +8,41 @@ import { randomUUID } from "crypto";
 
 dotenv.config();
 
+const { Pool } = pg;
+const app = express();
+const PORT = process.env.PORT || 3000;
+
+// DATABASE CONFIGURATION
 if (!process.env.DATABASE_URL) {
-  console.error("ERREUR: DATABASE_URL manquant dans Render Environment");
+  console.error("DATABASE_URL manquant dans Render Environment");
   process.exit(1);
 }
 
-console.log("DATABASE_URL détectée :", 
-  process.env.DATABASE_URL.startsWith("postgres")
-);
+console.log("DATABASE_URL détectée : true");
+
+const pool = new Pool({
+  connectionString: process.env.DATABASE_URL,
+  ssl: { rejectUnauthorized: false }
+});
+
+// SECURITY
 app.use(helmet());
+
 app.use(cors({
   origin: process.env.FRONTEND_URL || "*"
 }));
+
 app.use(express.json());
 app.use(express.static("public"));
 
+// RATE LIMIT
 app.use("/api/", rateLimit({
   windowMs: 15 * 60 * 1000,
-  limit: 100
+  limit: 100,
+  standardHeaders: "draft-7",
+  legacyHeaders: false
 }));
+
 
 let exam = {
   open: false,
