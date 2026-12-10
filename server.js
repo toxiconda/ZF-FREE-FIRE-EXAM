@@ -387,8 +387,6 @@ app.use((req, res) => {
     message: "Route introuvable."
   });
 });
-;
-
 
 // START SERVER
 async function startServer() {
