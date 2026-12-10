@@ -10,10 +10,17 @@ dotenv.config();
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+
 app.use(helmet());
+
 app.use(cors({
   origin: process.env.FRONTEND_URL || "*"
 }));
+
+// Lire les données JSON envoyées par le frontend
+app.use(express.json());
+
+// Servir les fichiers du site
 app.use(express.static("public"));
 
 app.use("/api/", rateLimit({
