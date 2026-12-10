@@ -7,7 +7,7 @@
   kite API_BASE vid.
 */
 
-const API_BASE = "";
+const API_BASE = "https://zf-free-fire-exam.onrender.com";
 
 const $ = id => document.getElementById(id);
 
