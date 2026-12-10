@@ -1,17 +1,11 @@
-/*
-  Si frontend lan sou GitHub Pages,
-  mete URL Render backend la nan API_BASE.
-  Egzanp: https://non-sèvè.onrender.com
 
-  Si frontend lan sou menm sèvè ak backend:
-  kite API_BASE vid.
-*/
+/* ZF FREE FIRE EXAM - FRONTEND */
 
 const API_BASE = "https://zf-free-fire-exam.onrender.com";
 
 const $ = id => document.getElementById(id);
 
-
+// API REQUEST
 async function api(path, options = {}) {
   const response = await fetch(API_BASE + path, {
     ...options,
@@ -24,9 +18,7 @@ async function api(path, options = {}) {
   const contentType = response.headers.get("content-type") || "";
 
   if (!contentType.includes("application/json")) {
-    throw new Error(
-      "Le serveur n'a pas retourné de JSON. Vérifie l'URL API et les routes."
-    );
+    throw new Error("Réponse invalide du serveur.");
   }
 
   const data = await response.json();
@@ -38,8 +30,11 @@ async function api(path, options = {}) {
   return data;
 }
 
+// NOTIFICATION
 function notify(message) {
   const toast = $("toast");
+  if (!toast) return;
+
   toast.textContent = message;
   toast.classList.add("show");
 
@@ -48,10 +43,12 @@ function notify(message) {
   }, 3500);
 }
 
+// MENU
 function toggleMenu() {
-  $("navigation").classList.toggle("active");
+  $("navigation")?.classList.toggle("active");
 }
 
+// NAVIGATION
 function showPage(id) {
   const element = $(id);
 
@@ -59,50 +56,61 @@ function showPage(id) {
     element.scrollIntoView({ behavior: "smooth" });
   }
 
-  $("navigation").classList.remove("active");
+  $("navigation")?.classList.remove("active");
 }
 
-// PLAYER REGISTRATION
-$("registerForm").addEventListener("submit", async event => {
-  event.preventDefault();
+// PLAYER PAYMENT REQUEST
+const registerForm = $("registerForm");
 
-  const button = $("registerButton");
-  const message = $("registerMessage");
+if (registerForm) {
+  registerForm.addEventListener("submit", async event => {
+    event.preventDefault();
 
-  const player = {
-    name: $("playerName").value.trim(),
-    nickname: $("playerNick").value.trim(),
-    uid: $("playerUID").value.trim()
-  };
+    const button = $("registerButton");
+    const message = $("registerMessage");
 
-  button.disabled = true;
-  button.textContent = "ENREGISTREMENT...";
-  message.textContent = "";
+    const player = {
+      name: $("playerName").value.trim(),
+      nickname: $("playerNick").value.trim(),
+      uid: $("playerUID").value.trim(),
+      reference: $("paymentReference").value.trim()
+    };
 
-  try {
-    const result = await api("/api/register", {
-      method: "POST",
-      body: JSON.stringify(player)
-    });
+    if (!player.name || !player.nickname ||
+        !player.uid || !player.reference) {
+      message.textContent = "Remplis tous les champs.";
+      message.style.color = "#ff5261";
+      return;
+    }
 
-    message.textContent =
-      "Inscription réussie ! Ton identifiant : " +
-      result.player.id;
+    button.disabled = true;
+    button.textContent = "ENVOI EN COURS...";
+    message.textContent = "";
 
-    message.style.color = "#43d98b";
+    try {
+      const result = await api("/api/payment/request", {
+        method: "POST",
+        body: JSON.stringify(player)
+      });
 
-    $("registerForm").reset();
+      message.textContent =
+        "Demande reçue ! Statut : EN ATTENTE DE VÉRIFICATION.";
 
-    notify("Inscription enregistrée avec succès.");
+      message.style.color = "#43d98b";
 
-  } catch (error) {
-    message.textContent = error.message;
-    message.style.color = "#ff5261";
-  } finally {
-    button.disabled = false;
-    button.textContent = "CRÉER MON INSCRIPTION";
-  }
-});
+      notify("Demande envoyée avec succès.");
+
+      registerForm.reset();
+
+    } catch (error) {
+      message.textContent = error.message;
+      message.style.color = "#ff5261";
+    } finally {
+      button.disabled = false;
+      button.textContent = "ENVOYER MA DEMANDE";
+    }
+  });
+}
 
 // EXAM STATUS
 async function loadExam() {
@@ -111,32 +119,40 @@ async function loadExam() {
 
     if (result.exam.open) {
       $("examStatus").textContent = "EXAMEN OUVERT";
+
       $("examDescription").textContent =
-        "L'examen est ouvert. Connecte-toi à ton compte participant.";
-      $("examButton").textContent = "ACCÈS EXAMEN";
+        "L'examen est ouvert.";
+
+      $("examButton").textContent = "EXAMEN OUVERT";
     } else {
       $("examStatus").textContent = "EXAMEN FERMÉ";
+
       $("examDescription").textContent =
         "En attente de l'ouverture par l'administrateur.";
+
       $("examButton").textContent = "S'INSCRIRE";
     }
 
   } catch (error) {
     $("examStatus").textContent = "SERVEUR INDISPONIBLE";
+
     $("examDescription").textContent =
-      "Impossible de contacter le serveur pour le moment.";
+      "Impossible de contacter le serveur.";
   }
 }
 
 // LEADERBOARD
 async function loadRanking() {
   const list = $("rankingList");
+
+  if (!list) return;
+
   list.innerHTML = '<p class="loading">Chargement...</p>';
 
   try {
     const result = await api("/api/leaderboard");
 
-    if (!result.ranking.length) {
+    if (!result.ranking || !result.ranking.length) {
       list.innerHTML =
         '<p class="loading">Aucun résultat disponible.</p>';
       return;
@@ -156,6 +172,7 @@ async function loadRanking() {
   }
 }
 
+// HTML SECURITY
 function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, char => ({
     "&": "&amp;",
