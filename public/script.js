@@ -11,6 +11,7 @@ const API_BASE = "https://zf-free-fire-exam.onrender.com";
 
 const $ = id => document.getElementById(id);
 
+
 async function api(path, options = {}) {
   const response = await fetch(API_BASE + path, {
     ...options,
@@ -19,6 +20,14 @@ async function api(path, options = {}) {
       ...options.headers
     }
   });
+
+  const contentType = response.headers.get("content-type") || "";
+
+  if (!contentType.includes("application/json")) {
+    throw new Error(
+      "Le serveur n'a pas retourné de JSON. Vérifie l'URL API et les routes."
+    );
+  }
 
   const data = await response.json();
 
